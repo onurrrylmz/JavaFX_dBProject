@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="database.DBBrowserController">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #f4f4f4;">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <Button fx:id="btnConnect" text="Connect" onAction="#handleConnect"/>
+            <Label fx:id="lblStatus" text="Disconnected" style="-fx-text-fill: red; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+    <left>
+        <VBox spacing="10" prefWidth="180">
+            <padding><Insets left="10" right="10" top="10"/></padding>
+            <Label text="List of tables" style="-fx-font-weight: bold;"/>
+            <ListView fx:id="tableListView" VBox.vgrow="ALWAYS"/>
+            <Button text="Display Contents" onAction="#handleDisplayContents" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="10">
+            <padding><Insets left="10" right="10" top="10"/></padding>
+            <HBox spacing="10">
+                <Button text="Add New" onAction="#handleAddNew"/>
+                <Button text="Update Selected" onAction="#handleUpdateSelected"/>
+                <Button text="Delete Selected" onAction="#handleDeleteSelected"/>
+            </HBox>
+            <TableView fx:id="contentTableView" VBox.vgrow="ALWAYS"/>
+            <HBox fx:id="inputContainer" spacing="5" alignment="CENTER_LEFT">
+                <padding><Insets bottom="10"/></padding>
+                <Button fx:id="btnDoIt" text="Do it" onAction="#handleDoIt" visible="false"/>
+            </HBox>
+        </VBox>
+    </center>
+    <bottom>
+        <VBox spacing="5" style="-fx-background-color: #eeeeee;">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <Label text="Custom Query" style="-fx-font-weight: bold;"/>
+            <TextArea fx:id="txtQuery" prefHeight="70" promptText="Enter SQL (e.g. SELECT * FROM Student)"/>
+            <Button text="Execute" onAction="#handleExecuteQuery"/>
+        </VBox>
+    </bottom>
+</BorderPane>
